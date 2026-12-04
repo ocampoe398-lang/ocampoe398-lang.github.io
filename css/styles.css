@@ -98,6 +98,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--nav-h) + 20px);
+  overflow-x: clip;
 }
 
 body {
@@ -106,8 +107,29 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
+  max-width: 100%;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   transition: background var(--ease), color var(--ease);
+}
+
+/* Previene desbordamiento horizontal en columnas CSS Grid en móvil */
+.hero-layout > *,
+.projects-grid > *,
+.project-ps > *,
+.experience-grid > *,
+.skills-grid > *,
+.edu-lang-grid > *,
+.cv-grid > *,
+.contact-card > *,
+.case-layout > *,
+.case-sections > *,
+.sch-split > *,
+.sch-pipeline > *,
+.sch-menu-grid > *,
+.sch-nutri-grid > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 h1, h2, h3, h4 {
@@ -409,6 +431,8 @@ button { font-family: inherit; cursor: pointer; }
   color: var(--cyan);
   font-size: 0.8rem;
   font-weight: 600;
+  line-height: 1.35;
+  max-width: 100%;
   margin-bottom: 18px;
 }
 
@@ -422,9 +446,10 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 .hero-name {
-  font-size: clamp(2.15rem, 4.2vw, 3.35rem);
+  font-size: clamp(1.85rem, 4.2vw, 3.35rem);
   font-weight: 800;
   margin-bottom: 10px;
+  overflow-wrap: break-word;
 }
 
 .hero-role-title {
@@ -483,6 +508,9 @@ button { font-family: inherit; cursor: pointer; }
 
 /* Hero Interactive Showcase */
 .hero-showcase {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   background: #0b1222;
   color: #f8fafc;
   border: 1px solid rgba(59, 130, 246, 0.26);
@@ -523,6 +551,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 .showcase-tab {
+  min-width: 0;
   border: 1px solid rgba(148, 163, 184, 0.16);
   background: rgba(15, 23, 42, 0.7);
   color: #94a3b8;
@@ -878,6 +907,8 @@ button { font-family: inherit; cursor: pointer; }
 
 .sch-win {
   width: 100%;
+  min-width: 0;
+  overflow: hidden;
   background: rgba(15, 23, 42, 0.92);
   border: 1px solid rgba(148, 163, 184, 0.22);
   border-radius: 10px;
@@ -889,6 +920,7 @@ button { font-family: inherit; cursor: pointer; }
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  min-width: 0;
   padding-bottom: 8px;
   margin-bottom: 10px;
   border-bottom: 1px solid rgba(148, 163, 184, 0.14);
@@ -896,6 +928,7 @@ button { font-family: inherit; cursor: pointer; }
 .sch-dots {
   display: flex;
   gap: 4px;
+  flex-shrink: 0;
 }
 .sch-dots i {
   width: 7px;
@@ -910,6 +943,9 @@ button { font-family: inherit; cursor: pointer; }
   font-family: var(--font-mono);
   font-size: 0.65rem;
   color: #94a3b8;
+  min-width: 0;
+  flex: 1;
+  text-align: right;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1744,6 +1780,64 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 @media (max-width: 600px) {
+  .container {
+    width: calc(100% - 28px);
+  }
+  .hero {
+    padding: 26px 0 38px;
+  }
+  .hero-layout {
+    gap: 24px;
+  }
+  .availability-pill {
+    font-size: 0.74rem;
+    padding: 6px 12px;
+    border-radius: var(--radius-md);
+  }
+  .hero-name {
+    font-size: 1.85rem;
+    line-height: 1.12;
+  }
+  .hero-role-title {
+    font-size: 0.96rem;
+    line-height: 1.35;
+  }
+  .hero-description {
+    font-size: 0.93rem;
+  }
+  .hero-actions-primary .btn {
+    width: 100%;
+  }
+  .hero-actions-social {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+  }
+  .social-pill {
+    justify-content: center;
+    padding: 9px 10px;
+  }
+  .hero-showcase {
+    padding: 14px;
+  }
+  .target-roles-bar {
+    padding: 14px;
+    margin-top: 24px;
+  }
+  .project-content {
+    padding: 18px 16px 20px;
+  }
+  .exp-main-card,
+  .exp-diff-card,
+  .skill-cat-card,
+  .edu-card,
+  .lang-card,
+  .cv-card,
+  .case-section-card,
+  .sidebar-card {
+    padding: 20px 16px;
+  }
   .skills-grid,
   .project-ps,
   .contact-meta-grid {
@@ -1762,7 +1856,36 @@ button { font-family: inherit; cursor: pointer; }
     transform: rotate(90deg);
     text-align: center;
   }
-  .hero-actions-primary .btn {
+  .contact-actions .btn {
     width: 100%;
+  }
+  .case-pager {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .case-pager .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-inner {
+    gap: 10px;
+  }
+  .brand {
+    gap: 9px;
+  }
+  .brand-text strong {
+    font-size: 0.9rem;
+  }
+  .brand-text small {
+    display: none;
+  }
+  .nav-actions {
+    gap: 6px;
+  }
+  .btn {
+    white-space: normal;
+    text-align: center;
   }
 }
