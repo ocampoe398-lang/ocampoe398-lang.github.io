@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caso de Estudio | Emanuel Zacarías Ocampo</title>
+  <meta name="description" content="Detalle técnico y caso de estudio de proyecto desarrollado por Emanuel Zacarías Ocampo." />
+  <meta name="theme-color" content="#060913" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('eo-theme');
+      document.documentElement.setAttribute('data-theme', savedTheme || 'dark');
+      const savedLang = localStorage.getItem('eo-lang');
+      if (savedLang === 'en' || savedLang === 'es') {
+        document.documentElement.setAttribute('lang', savedLang);
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#caso-principal" class="skip-link" data-i18n="nav.skip">Ir al contenido principal</a>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Volver al portafolio de Emanuel Ocampo">
+        <span class="brand-mark" aria-hidden="true">EO</span>
+        <span class="brand-text">
+          <strong>Emanuel Ocampo</strong>
+          <small data-i18n="nav.subtitle">Análisis Funcional · Automatización · Dev</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="index.html#proyectos" data-i18n="nav.projects">Proyectos</a>
+        <a href="index.html#experiencia" data-i18n="nav.experience">Experiencia</a>
+        <a href="index.html#habilidades" data-i18n="nav.skills">Habilidades</a>
+        <a href="index.html#cv" data-i18n="nav.cv">CV</a>
+        <a href="index.html#contacto" data-i18n="nav.contact">Contacto</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Alternar modo oscuro o claro" title="Alternar tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="index.html#proyectos" class="btn btn-sm btn-outline nav-cv-btn" data-i18n="caseStudy.backBtn">Volver al portafolio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="caso-principal">
+    <!-- Renderizado dinámicamente desde js/project-page.js -->
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="yearNow"></span> <span data-i18n="footer.rights">Emanuel Zacarías Ocampo · Moreno, Buenos Aires, Argentina (GMT-3).</span></p>
+      <div class="footer-links">
+        <a href="index.html" data-i18n="caseStudy.backBtn">Volver al portafolio</a>
+        <a href="cv.html">CV</a>
+        <a href="https://github.com/ocampoe398-lang" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/project-page.js"></script>
+</body>
+</html>

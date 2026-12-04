@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Emanuel Zacarías Ocampo</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0f172a;
+      --sub: #334155;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: #0b1120;
+      color: var(--ink);
+      line-height: 1.46;
+      padding: 24px 16px 48px;
+    }
+    .toolbar {
+      max-width: 840px;
+      margin: 0 auto 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .toolbar a, .toolbar button, .toolbar select {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: #131d31;
+      color: #f8fafc;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .toolbar .btn-print {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #fff;
+    }
+    .toolbar .active-lang {
+      background: #2563eb;
+      border-color: #2563eb;
+    }
+    .sheet {
+      max-width: 840px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 36px 42px;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.5);
+    }
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.7rem;
+      margin: 0 0 4px;
+      letter-spacing: -0.02em;
+    }
+    .role {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.94rem;
+      margin: 0 0 8px;
+    }
+    .contact {
+      font-size: 0.82rem;
+      color: var(--sub);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 14px;
+    }
+    .contact a { color: var(--sub); text-decoration: none; }
+    .contact a:hover { color: var(--accent); text-decoration: underline; }
+    section { margin-bottom: 15px; }
+    h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+      margin: 0 0 8px;
+    }
+    p { margin: 0 0 5px; font-size: 0.87rem; color: var(--sub); }
+    ul { margin: 0; padding-left: 18px; font-size: 0.86rem; color: var(--sub); }
+    li { margin-bottom: 4px; }
+    strong { color: var(--ink); }
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+    .item-head strong { font-size: 0.91rem; }
+    .item-head span { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .sheet { box-shadow: none; border-radius: 0; padding: 12mm 15mm; max-width: none; }
+    }
+    @media (max-width: 640px) {
+      .sheet { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="index.html" id="backLink">← Volver al portafolio</a>
+      <select id="profileSelect" aria-label="Versión de CV">
+        <option value="general">CV General (Híbrido IT)</option>
+        <option value="funcional">CV Analista Funcional / ERP</option>
+        <option value="dev">CV Desarrollador Jr. / Python</option>
+      </select>
+    </div>
+    <div class="toolbar-group">
+      <button type="button" id="btnEs">ES</button>
+      <button type="button" id="btnEn">EN</button>
+      <button type="button" class="btn-print" id="btnPrint" onclick="window.print()">Guardar PDF / Imprimir</button>
+    </div>
+  </div>
+
+  <article class="sheet" id="cvSheet"></article>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      let perfil = ['general', 'funcional', 'dev'].includes(params.get('perfil')) ? params.get('perfil') : 'general';
+      let lang = params.get('lang') === 'en' || localStorage.getItem('eo-lang') === 'en' ? 'en' : 'es';
+
+      const selectEl = document.getElementById('profileSelect');
+      const btnEs = document.getElementById('btnEs');
+      const btnEn = document.getElementById('btnEn');
+      const btnPrint = document.getElementById('btnPrint');
+      const backLink = document.getElementById('backLink');
+      const sheet = document.getElementById('cvSheet');
+
+      const DATA = {
+        es: {
+          back: '← Volver al portafolio',
+          print: 'Guardar PDF / Imprimir',
+          roles: {
+            general: 'Analista Funcional Jr. | Automatización de Procesos | Desarrollo de Software',
+            funcional: 'Analista Funcional Jr. | Análisis de Procesos y Sistemas ERP | Soporte de Aplicaciones',
+            dev: 'Desarrollador de Software Junior | Python & Automatización de Procesos | Node.js & Flutter'
+          },
+          summaries: {
+            general:
+              'Estudiante avanzado de Tecnicatura Superior en Análisis de Sistemas (cursada completa, exámenes finales pendientes), con 10 años de experiencia en administración, gestión de procesos y sistemas ERP (Isis). Desarrollo soluciones de software y herramientas de automatización orientadas a optimizar tareas y mejorar procesos empresariales.',
+            funcional:
+              'Perfil orientado a Análisis Funcional, Procesos y Sistemas ERP, con 10 años de experiencia operativa en administración contable, tesorería y ERP (Isis), sumado a formación en Análisis de Sistemas (cursada completa, finales pendientes), SQL, Figma, Jira y Trello.',
+            dev:
+              'Desarrollador Junior con base en Análisis de Sistemas (cursada completa, finales pendientes) y 10 años de experiencia en procesos empresariales. Desarrollo aplicaciones en Python (PySide6, SQLite, ReportLab), Node.js (Express, PDF, WhatsApp API), Flutter (Firebase) y PHP/MySQL.'
+          },
+          h: {
+            profile: 'Perfil Profesional',
+            skills: 'Habilidades Técnicas',
+            projects: 'Proyectos Desarrollados',
+            experience: 'Experiencia Laboral',
+            education: 'Formación Académica',
+            languages: 'Idiomas'
+          },
+          skills: [
+            ['Programación:', 'Python, JavaScript, SQL, Java, PHP, Dart.'],
+            ['Frameworks y desarrollo:', 'Flutter, PySide6 (Qt), Node.js / Express, HTML5, CSS3, Chart.js, Flask, Tkinter, Android Studio.'],
+            ['Bases de datos:', 'MySQL, SQLite, Firebase (Auth, Firestore, Storage).'],
+            ['Herramientas:', 'Git, GitHub, Figma, Jira, Trello, GanttProject, Postman.'],
+            ['Gestión empresarial:', 'ERP Isis / Sistemas de Gestión, Excel (intermedio-avanzado), análisis de procesos.']
+          ],
+          projects: [
+            ['Gestor de Recibos de Sueldo (Node.js, Express, PDF, WhatsApp API):', 'Aplicación web local para extraer datos por página de PDFs consolidados, calibrar firma digital del empleador, administrar padrón de empleados y enviar recibos por WhatsApp Web (QR) o Meta Cloud API.'],
+            ['Generador de Recibos de Sueldo (Python, PySide6, SQLite, ReportLab):', 'Aplicación de escritorio Windows offline (.exe) para importar planillas Excel, revisar vista previa PDF A4 empleado por empleado y mantener historial persistente en SQLite.'],
+            ['MenuQR (Flutter, Dart, Firebase, MercadoPago):', 'Plataforma multiplataforma (Web PWA y Android) de menús digitales para gastronomía con CRM, códigos QR exportables en PNG/PDF, Firebase y módulo de MercadoPago. Demo: menuqr-1298a.web.app'],
+            ['Evaluación Nutricional Clínica (PHP, MySQL, JavaScript, Chart.js):', 'Aplicación web en arquitectura MVC para encuestas nutricionales y panel docente con CRUD de formularios/preguntas, filtros combinados y visualización estadística.']
+          ],
+          expRole: 'Administrativo Generalista — Protwell S.A.',
+          expPeriod: 'Enero 2016 – Actualidad',
+          expBullets: [
+            '10 años de experiencia administrativa integral en circuitos empresariales.',
+            'Gestión diaria de sistema ERP (Isis), procesamiento y control de información operativa.',
+            'Análisis y optimización de procesos y circuitos administrativos internos.',
+            'Administración contable y tesorería: registración de facturas, conciliación de cuentas corrientes de proveedores y gestión de cobranzas.',
+            'Atención y seguimiento a proveedores, clientes y gestión administrativa de siniestros ante ART.'
+          ],
+          edu: [
+            ['Tecnicatura Superior en Análisis de Sistemas — I.S.F.T. N.º 182', '2024 – 2026', 'Cursada completa, exámenes finales pendientes.'],
+            ['Licenciatura en Sistemas — Universidad Nacional de General Sarmiento', '2020 – 2023', 'Estudios universitarios cursados.'],
+            ['Bachiller con orientación contable — C.E.N.S. 451 Rodolfo Walsh', 'Graduado en 2018', 'Orientación contable y administrativa.']
+          ],
+          langs: [
+            ['Español:', 'Idioma principal.'],
+            ['Inglés:', 'Lectocomprensión técnica — capacidad para interpretar documentación oficial, mensajes de error, APIs y guías técnicas.']
+          ]
+        },
+        en: {
+          back: '← Back to portfolio',
+          print: 'Save PDF / Print',
+          roles: {
+            general: 'Jr. Functional Analyst | Process Automation | Software Development',
+            funcional: 'Jr. Functional Analyst | Process & ERP Analyst | Application Support',
+            dev: 'Junior Software Developer | Python & Process Automation | Node.js & Flutter'
+          },
+          summaries: {
+            general:
+              'Systems Analysis student (all coursework completed, final exams pending) with 10 years of experience in business administration, process management, and ERP systems (Isis). I build software solutions and automation tools focused on improving operational workflows.',
+            funcional:
+              'Profile focused on Functional Analysis, Business Processes, and ERP Systems, combining 10 years of operational experience in accounting, treasury, and ERP (Isis) with Systems Analysis coursework (final exams pending), SQL, Figma, Jira, and Trello.',
+            dev:
+              'Junior Software Developer with Systems Analysis coursework (final exams pending) and 10 years of business process background. Hands-on experience building applications with Python (PySide6, SQLite, ReportLab), Node.js (Express, PDF, WhatsApp API), Flutter (Firebase), and PHP/MySQL.'
+          },
+          h: {
+            profile: 'Professional Summary',
+            skills: 'Technical Skills',
+            projects: 'Developed Projects',
+            experience: 'Work Experience',
+            education: 'Education',
+            languages: 'Languages'
+          },
+          skills: [
+            ['Programming:', 'Python, JavaScript, SQL, Java, PHP, Dart.'],
+            ['Frameworks & Dev:', 'Flutter, PySide6 (Qt), Node.js / Express, HTML5, CSS3, Chart.js, Flask, Tkinter, Android Studio.'],
+            ['Databases:', 'MySQL, SQLite, Firebase (Auth, Firestore, Storage).'],
+            ['Tools:', 'Git, GitHub, Figma, Jira, Trello, GanttProject, Postman.'],
+            ['Business Management:', 'Isis ERP / Business Management Systems, Excel (intermediate-advanced), process analysis.']
+          ],
+          projects: [
+            ['Payroll Receipt Manager (Node.js, Express, PDF, WhatsApp API):', 'Local web app to extract per-page metadata from consolidated PDFs, calibrate employer digital signature, manage employee records, and send receipts via WhatsApp Web (QR) or Meta Cloud API.'],
+            ['Payroll Receipt Generator (Python, PySide6, SQLite, ReportLab):', 'Offline Windows desktop application (.exe) converting Excel payroll sheets into A4 PDFs with mandatory preview and SQLite archive.'],
+            ['MenuQR (Flutter, Dart, Firebase, MercadoPago):', 'Cross-platform (Web PWA & Android) digital menu system with CRM management, PNG/PDF QR code generator, Firebase backend, and MercadoPago flow. Live demo: menuqr-1298a.web.app'],
+            ['Clinical Nutritional Assessment (PHP, MySQL, JavaScript, Chart.js):', 'MVC web application for clinical nutritional surveys featuring an authenticated faculty dashboard with form/question CRUD, multi-criteria filters, and interactive charts.']
+          ],
+          expRole: 'Generalist Administrative Specialist — Protwell S.A.',
+          expPeriod: 'January 2016 – Present',
+          expBullets: [
+            '10 years of comprehensive administrative experience across core business workflows.',
+            'Daily ERP system management (Isis), operational data processing, and control.',
+            'Analysis and improvement of internal administrative circuits and workflows.',
+            'Accounting and treasury administration: invoice entry, supplier account reconciliation, and receivables management.',
+            'Supplier and client support, plus workplace insurance (ART) administrative follow-up.'
+          ],
+          edu: [
+            ['Higher Technical Degree in Systems Analysis — I.S.F.T. N.º 182', '2024 – 2026', 'All coursework completed; final exams pending (degree not yet conferred).'],
+            ['Bachelor’s Degree in Systems — Universidad Nacional de General Sarmiento', '2020 – 2023', 'University coursework completed.'],
+            ['High School Diploma in Accounting — C.E.N.S. 451 Rodolfo Walsh', 'Graduated in 2018', 'Accounting and administrative orientation.']
+          ],
+          langs: [
+            ['Spanish:', 'Native / Primary language.'],
+            ['English:', 'Technical reading comprehension — ability to interpret official documentation, error messages, APIs, and technical guides.']
+          ]
+        }
+      };
+
+      function render() {
+        const d = DATA[lang] || DATA.es;
+        document.documentElement.lang = lang;
+        backLink.textContent = d.back;
+        btnPrint.textContent = d.print;
+        selectEl.value = perfil;
+        btnEs.classList.toggle('active-lang', lang === 'es');
+        btnEn.classList.toggle('active-lang', lang === 'en');
+
+        const orderSections = perfil === 'dev'
+          ? ['profile', 'projects', 'skills', 'experience', 'education', 'languages']
+          : ['profile', 'experience', 'skills', 'projects', 'education', 'languages'];
+
+        const blocks = {
+          profile: `<section><h2>${d.h.profile}</h2><p>${d.summaries[perfil]}</p></section>`,
+          skills: `<section><h2>${d.h.skills}</h2><ul>${d.skills.map(([k, v]) => `<li><strong>${k}</strong> ${v}</li>`).join('')}</ul></section>`,
+          projects: `<section><h2>${d.h.projects}</h2><ul>${d.projects.map(([k, v]) => `<li><strong>${k}</strong> ${v}</li>`).join('')}</ul></section>`,
+          experience: `
+            <section>
+              <h2>${d.h.experience}</h2>
+              <div class="item-head"><strong>${d.expRole}</strong><span>${d.expPeriod}</span></div>
+              <ul>${d.expBullets.map((b) => `<li>${b}</li>`).join('')}</ul>
+            </section>`,
+          education: `
+            <section>
+              <h2>${d.h.education}</h2>
+              ${d.edu.map(([t, p, desc]) => `<div class="item-head"><strong>${t}</strong><span>${p}</span></div><p>${desc}</p>`).join('')}
+            </section>`,
+          languages: `<section><h2>${d.h.languages}</h2><ul>${d.langs.map(([k, v]) => `<li><strong>${k}</strong> ${v}</li>`).join('')}</ul></section>`
+        };
+
+        sheet.innerHTML = `
+          <header>
+            <h1>EMANUEL ZACARÍAS OCAMPO</h1>
+            <p class="role">${d.roles[perfil]}</p>
+            <div class="contact">
+              <span>Moreno, Buenos Aires, Argentina (GMT-3)</span>
+              <a href="mailto:ocampoe398@gmail.com">ocampoe398@gmail.com</a>
+              <a href="https://github.com/ocampoe398-lang" target="_blank" rel="noopener noreferrer">github.com/ocampoe398-lang</a>
+              <a href="https://www.linkedin.com/in/emanuel-ocampo-56b401230" target="_blank" rel="noopener noreferrer">linkedin.com/in/emanuel-ocampo-56b401230</a>
+            </div>
+          </header>
+          ${orderSections.map((key) => blocks[key]).join('')}
+        `;
+      }
+
+      selectEl.addEventListener('change', () => { perfil = selectEl.value; render(); });
+      btnEs.addEventListener('click', () => { lang = 'es'; localStorage.setItem('eo-lang', 'es'); render(); });
+      btnEn.addEventListener('click', () => { lang = 'en'; localStorage.setItem('eo-lang', 'en'); render(); });
+      render();
+    })();
+  </script>
+</body>
+</html>

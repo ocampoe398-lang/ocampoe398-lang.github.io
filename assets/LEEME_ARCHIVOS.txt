@@ -1,0 +1,6 @@
+Carpeta `assets/` del portfolio de Emanuel Zacarías Ocampo.
+
+Archivos recomendados para colocar aquí:
+1. `CV_Emanuel_Ocampo.pdf` -> Al guardarlo con este nombre, el botón "Descargar CV" del sitio lo descargará automáticamente.
+2. Capturas de pantalla opcionales de tus proyectos (por ejemplo `gestor-recibos.png`, `generador-recibos.png`, `menu-qr.png`, `encuesta-nutricion.png`).
+   Luego indicá la ruta en `js/projects.js` (campo `screenshot`) para mostrarlas en lugar de las vistas previas ilustradas.

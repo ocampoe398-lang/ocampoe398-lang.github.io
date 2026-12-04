@@ -1,0 +1,8 @@
+Guardá aquí las capturas reales de tus proyectos (en formato .png o .webp optimizado) y completá el campo `screenshot` en `js/projects.js`:
+
+- `gestor-recibos.png`     (recordá usar datos ficticios, nunca nombres/CUIL reales de empleados)
+- `generador-recibos.png`
+- `menu-qr.png`
+- `encuesta-nutricion.png`
+
+En cuanto completes la ruta `assets/screenshots/<archivo>.png` en `js/projects.js`, el portafolio reemplazará automáticamente la representación visual esquemática por tu captura real.

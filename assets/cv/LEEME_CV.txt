@@ -1,0 +1,7 @@
+Colocá tus archivos PDF reales en esta carpeta cuando los tengas listos y activalos en `js/projects.js` (objeto `window.PORTFOLIO_CONFIG.cv`):
+
+1. `CV_Emanuel_Ocampo_General.pdf`      -> CV principal completo
+2. `CV_Emanuel_Ocampo_Funcional_ERP.pdf` -> Versión orientada a Analista Funcional / Procesos / ERP
+3. `CV_Emanuel_Ocampo_Python_Dev.pdf`    -> Versión orientada a Desarrollador Jr. / Automatización Python
+
+Mientras tanto, el sitio abre `cv.html` (con perfiles `?perfil=general`, `?perfil=funcional` y `?perfil=dev`) listo para imprimir o guardar como PDF desde el navegador con tus datos reales.
